@@ -1,0 +1,23 @@
+<div class="feed-widget">
+    <div class="feed-header">
+        <span class="feed-status">
+            <% if (widget.config.lastUpdate) { %>
+                Last update: <%= widget.config.lastUpdate %>
+            <% } else { %>
+                Awaiting data...
+            <% } %>
+        </span>
+    </div>
+    <ul class="feed-list">
+        <% if (widget.config.sources && widget.config.sources.length > 0) { %>
+            <% widget.config.sources.forEach(function(source) { %>
+            <li class="feed-item">
+                <span class="feed-source"><%= source.name %></span>
+                <span class="feed-info"><%= source.info %></span>
+            </li>
+            <% }); %>
+        <% } else { %>
+            <li class="feed-item empty">No threat intelligence data available</li>
+        <% } %>
+    </ul>
+</div>

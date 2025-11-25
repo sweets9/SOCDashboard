@@ -1,0 +1,17 @@
+<div class="metrics-widget">
+    <div class="metric-display">
+        <div class="metric inbound">
+            <span class="metric-label">Inbound</span>
+            <span class="metric-value"><%= widget.config.inbound %></span>
+            <span class="metric-unit"><%= widget.config.unit %></span>
+        </div>
+        <div class="metric outbound">
+            <span class="metric-label">Outbound</span>
+            <span class="metric-value"><%= widget.config.outbound %></span>
+            <span class="metric-unit"><%= widget.config.unit %></span>
+        </div>
+    </div>
+    <div class="traffic-graph">
+        <canvas id="traffic-canvas" width="300" height="100"></canvas>
+    </div>
+</div>
