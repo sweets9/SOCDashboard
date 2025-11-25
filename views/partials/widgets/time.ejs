@@ -1,0 +1,10 @@
+<div class="time-widget">
+    <div class="time-display" data-format="<%= widget.config.format %>">
+        <span class="time-value">--:--:--</span>
+    </div>
+    <% if (widget.config.showDate) { %>
+    <div class="date-display">
+        <span class="date-value">Loading...</span>
+    </div>
+    <% } %>
+</div>

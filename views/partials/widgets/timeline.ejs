@@ -1,0 +1,14 @@
+<div class="timeline-widget">
+    <ul class="timeline-list">
+        <% if (widget.config.events && widget.config.events.length > 0) { %>
+            <% widget.config.events.slice(0, widget.config.maxEvents).forEach(function(event) { %>
+            <li class="timeline-item" data-severity="<%= event.severity %>">
+                <span class="timeline-time"><%= event.time %></span>
+                <span class="timeline-description"><%= event.description %></span>
+            </li>
+            <% }); %>
+        <% } else { %>
+            <li class="timeline-item empty">No recent incidents</li>
+        <% } %>
+    </ul>
+</div>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="robots" content="noindex, nofollow">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1><%= title %></h1>
+            <div class="header-info">
+                <span id="current-time" class="clock"></span>
+            </div>
+        </header>
+        
+        <main class="widget-grid" style="--columns: <%= layout.columns %>; --rows: <%= layout.rows %>;">
+            <% widgets.forEach(function(widget) { %>
+                <div class="widget widget-<%= widget.type %>" data-widget-id="<%= widget.id %>" data-refresh="<%= widget.refreshInterval %>">
+                    <div class="widget-header">
+                        <h2 class="widget-title"><%= widget.name %></h2>
+                        <span class="widget-status" data-status="active"></span>
+                    </div>
+                    <div class="widget-content">
+                        <%- include('partials/widgets/' + widget.type, { widget: widget }) %>
+                    </div>
+                </div>
+            <% }); %>
+        </main>
+        
+        <footer class="dashboard-footer">
+            <span class="status-indicator" data-status="connected">● Connected</span>
+            <span class="last-update">Last updated: <span id="last-update-time"></span></span>
+        </footer>
+    </div>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<div class="status-widget">
+    <ul class="system-list">
+        <% widget.config.systems.forEach(function(system) { %>
+        <li class="system-item" data-status="<%= system.status %>">
+            <span class="system-name"><%= system.name %></span>
+            <span class="system-status <%= system.status %>">
+                <% if (system.status === 'operational') { %>
+                    ✓ Operational
+                <% } else if (system.status === 'degraded') { %>
+                    ⚠ Degraded
+                <% } else if (system.status === 'down') { %>
+                    ✗ Down
+                <% } else { %>
+                    ? Unknown
+                <% } %>
+            </span>
+        </li>
+        <% }); %>
+    </ul>
+</div>
