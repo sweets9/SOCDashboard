@@ -1,0 +1,70 @@
+{
+  "name": "argusisr",
+  "version": "0.1.0",
+  "description": "ArgusISR - SOC Wall Dashboard. Secure, extensible dashboard framework for Security Operations Centers.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "NODE_ENV=development node src/index.js --test-mode",
+    "menu": "node src/cli/menu.js",
+    "reset-password": "node src/cli/resetPassword.js",
+    "generate-certs": "node src/cli/certGenerator.js",
+    "backup-config": "node src/cli/backupConfig.js",
+    "restore-config": "node src/cli/restoreConfig.js",
+    "test": "echo 'Tests coming soon' && exit 0",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "sbom": "npx @cyclonedx/cyclonedx-npm --output-file SBOM.json",
+    "health-check": "node src/cli/healthCheck.js"
+  },
+  "keywords": [
+    "soc",
+    "dashboard",
+    "security",
+    "operations",
+    "monitoring",
+    "sentinel",
+    "siem"
+  ],
+  "author": "ArgusISR Contributors",
+  "license": "GPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sweets9/SOCDashboard.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "cors": "^2.8.5",
+    "compression": "^1.7.4",
+    "cookie-parser": "^1.4.6",
+    "csurf": "^1.11.0",
+    "dotenv": "^16.3.1",
+    "ws": "^8.16.0",
+    "axios": "^1.6.5",
+    "prom-client": "^15.1.0",
+    "winston": "^3.11.0",
+    "winston-syslog": "^2.7.1",
+    "rss-parser": "^3.13.0",
+    "js-yaml": "^4.1.0",
+    "uuid": "^9.0.1",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "@azure/msal-node": "^2.6.0",
+    "node-forge": "^1.3.1",
+    "inquirer": "^9.2.12",
+    "chalk": "^4.1.2",
+    "cli-table3": "^0.6.3",
+    "boxen": "^5.1.2",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "@cyclonedx/cyclonedx-npm": "^1.16.2"
+  }
+}

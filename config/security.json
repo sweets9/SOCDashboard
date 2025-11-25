@@ -1,0 +1,48 @@
+{
+  "testMode": {
+    "enabled": false,
+    "allowInProduction": false,
+    "disableAuth": true,
+    "disableMtls": true,
+    "disableIpWhitelist": true,
+    "disableRateLimit": true,
+    "disableCsrf": true,
+    "disableHttpsRequirement": true
+  },
+  "rateLimit": {
+    "enabled": true,
+    "windowMs": 1800000,
+    "maxAttempts": 5,
+    "blockDuration": 1800000
+  },
+  "csrf": {
+    "enabled": true
+  },
+  "headers": {
+    "hsts": true,
+    "noSniff": true,
+    "xFrameOptions": "DENY",
+    "referrerPolicy": "strict-origin-when-cross-origin",
+    "permissionsPolicy": "geolocation=(), microphone=(), camera=()",
+    "contentSecurityPolicy": {
+      "enabled": true,
+      "reportOnly": true,
+      "directives": {
+        "defaultSrc": ["'self'"],
+        "scriptSrc": ["'self'", "'unsafe-inline'"],
+        "styleSrc": ["'self'", "'unsafe-inline'"],
+        "imgSrc": ["'self'", "data:", "https:"],
+        "connectSrc": ["'self'", "wss:", "ws:"],
+        "frameSrc": ["'self'"],
+        "fontSrc": ["'self'"],
+        "objectSrc": ["'none'"],
+        "upgradeInsecureRequests": []
+      }
+    }
+  },
+  "ipWhitelist": {
+    "enabled": false,
+    "global": [],
+    "enforceForAdmin": false
+  }
+}

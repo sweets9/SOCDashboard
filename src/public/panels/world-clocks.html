@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clocks</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            background: #0a0a0a;
+            color: #E0E0E0;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #4A5D23;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .clocks-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .clock {
+            background: #1a1a1a;
+            border: 1px solid #4A5D23;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .clock-city {
+            font-size: 1.2rem;
+            color: #FFB000;
+            margin-bottom: 0.5rem;
+        }
+        .clock-time {
+            font-size: 2.5rem;
+            color: #E0E0E0;
+        }
+        .clock-date {
+            font-size: 1rem;
+            color: #808080;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>┌ WORLD CLOCKS ┐</h1>
+    <div class="clocks-container">
+        <div class="clock">
+            <div class="clock-city">Adelaide, AU</div>
+            <div class="clock-time" id="clock-adelaide">--:--:--</div>
+            <div class="clock-date" id="date-adelaide">----/--/--</div>
+        </div>
+        <div class="clock">
+            <div class="clock-city">GMT</div>
+            <div class="clock-time" id="clock-gmt">--:--:--</div>
+            <div class="clock-date" id="date-gmt">----/--/--</div>
+        </div>
+        <div class="clock">
+            <div class="clock-city">London, UK</div>
+            <div class="clock-time" id="clock-london">--:--:--</div>
+            <div class="clock-date" id="date-london">----/--/--</div>
+        </div>
+        <div class="clock">
+            <div class="clock-city">Virginia, USA</div>
+            <div class="clock-time" id="clock-virginia">--:--:--</div>
+            <div class="clock-date" id="date-virginia">----/--/--</div>
+        </div>
+        <div class="clock">
+            <div class="clock-city">Melbourne, AU</div>
+            <div class="clock-time" id="clock-melbourne">--:--:--</div>
+            <div class="clock-date" id="date-melbourne">----/--/--</div>
+        </div>
+        <div class="clock">
+            <div class="clock-city">Perth, AU</div>
+            <div class="clock-time" id="clock-perth">--:--:--</div>
+            <div class="clock-date" id="date-perth">----/--/--</div>
+        </div>
+    </div>
+    <script>
+        const timezones = {
+            'adelaide': 'Australia/Adelaide',
+            'gmt': 'UTC',
+            'london': 'Europe/London',
+            'virginia': 'America/New_York',
+            'melbourne': 'Australia/Melbourne',
+            'perth': 'Australia/Perth'
+        };
+
+        function updateClocks() {
+            Object.entries(timezones).forEach(([city, tz]) => {
+                const now = new Date();
+                const timeEl = document.getElementById(`clock-${city}`);
+                const dateEl = document.getElementById(`date-${city}`);
+
+                timeEl.textContent = now.toLocaleTimeString('en-US', {
+                    timeZone: tz,
+                    hour12: false,
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+
+                dateEl.textContent = now.toLocaleDateString('en-US', {
+                    timeZone: tz,
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit'
+                });
+            });
+        }
+
+        updateClocks();
+        setInterval(updateClocks, 1000);
+    </script>
+</body>
+</html>

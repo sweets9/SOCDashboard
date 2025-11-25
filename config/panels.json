@@ -1,0 +1,74 @@
+{
+  "panels": [
+    {
+      "id": 1,
+      "name": "Threat Map",
+      "url": "/panels/threat-map",
+      "refreshInterval": 300000,
+      "enabled": true,
+      "priority": 1,
+      "healthCheck": {
+        "enabled": true,
+        "interval": 60000
+      }
+    },
+    {
+      "id": 2,
+      "name": "World Clocks",
+      "url": "/panels/world-clocks",
+      "refreshInterval": 60000,
+      "enabled": true,
+      "priority": 2,
+      "healthCheck": {
+        "enabled": false
+      }
+    },
+    {
+      "id": 3,
+      "name": "Service Status",
+      "url": "/panels/service-status",
+      "refreshInterval": 300000,
+      "enabled": true,
+      "priority": 3,
+      "healthCheck": {
+        "enabled": true,
+        "interval": 60000
+      }
+    },
+    {
+      "id": 4,
+      "name": "News Feed",
+      "url": "/panels/news-feed",
+      "refreshInterval": 300000,
+      "enabled": true,
+      "priority": 4,
+      "healthCheck": {
+        "enabled": true,
+        "interval": 120000
+      }
+    },
+    {
+      "id": 5,
+      "name": "Splunk Graphs",
+      "url": "/panels/splunk-graphs",
+      "refreshInterval": 300000,
+      "enabled": true,
+      "priority": 5,
+      "healthCheck": {
+        "enabled": true,
+        "interval": 60000
+      }
+    },
+    {
+      "id": 6,
+      "name": "YouTube Stream",
+      "url": "/panels/youtube-embed",
+      "refreshInterval": 0,
+      "enabled": true,
+      "priority": 6,
+      "healthCheck": {
+        "enabled": false
+      }
+    }
+  ]
+}
