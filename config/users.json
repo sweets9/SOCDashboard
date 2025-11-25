@@ -1,0 +1,27 @@
+{
+  "users": {
+    "example-kiosk-1": {
+      "type": "kiosk",
+      "authMethod": "mtls",
+      "requireMtls": true,
+      "requireIpWhitelist": true,
+      "allowedIps": ["10.1.1.50"],
+      "allowedCertCN": "kiosk-soc-wall-1.corp.local",
+      "accessUrl": "/kiosk",
+      "sessionTimeout": 86400000,
+      "idleTimeout": null,
+      "role": "viewer",
+      "enabled": false
+    },
+    "example-user@corp.com": {
+      "type": "user",
+      "authMethod": "entra",
+      "requireMfa": true,
+      "allowedIps": null,
+      "sessionTimeout": 28800000,
+      "idleTimeout": 900000,
+      "role": "admin",
+      "enabled": false
+    }
+  }
+}

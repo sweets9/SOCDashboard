@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArgusISR - Admin Console</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <div id="admin-container">
+        <header id="admin-header">
+            <div class="header-left">
+                <h1>┌─┐┬─┐┌─┐┬ ┬┌─┐  ╦╔═╗╦═╗ - ADMIN CONSOLE</h1>
+                <span class="version">v<span id="version">0.1.0</span></span>
+            </div>
+            <div class="header-right">
+                <span id="admin-user">Admin</span>
+                <button id="logout-btn" class="btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <div id="test-mode-banner" class="test-mode-banner hidden">
+            ⚠️ TEST MODE - SECURITY DISABLED ⚠️
+        </div>
+
+        <div class="admin-layout">
+            <aside id="admin-sidebar">
+                <nav>
+                    <ul>
+                        <li><a href="#dashboard-control" class="nav-link active">Dashboard Control</a></li>
+                        <li><a href="#profiles" class="nav-link">Profiles</a></li>
+                        <li><a href="#panels" class="nav-link">Panel Configuration</a></li>
+                        <li><a href="#users" class="nav-link">Users & Kiosks</a></li>
+                        <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                        <li><a href="#alerts" class="nav-link">Alerts</a></li>
+                        <li><a href="#announcements" class="nav-link">Announcements</a></li>
+                        <li><a href="#api-keys" class="nav-link">API Keys</a></li>
+                        <li><a href="#webhooks" class="nav-link">Webhooks</a></li>
+                        <li><a href="#entra" class="nav-link">Entra ID Config</a></li>
+                        <li><a href="#logging" class="nav-link">Logging</a></li>
+                        <li><a href="#health" class="nav-link">Health & Integrity</a></li>
+                        <li><a href="#sessions" class="nav-link">Session Management</a></li>
+                        <li><a href="#audit" class="nav-link">Audit Log</a></li>
+                        <li><a href="#backup" class="nav-link">Backup & Restore</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <main id="admin-content">
+                <section id="dashboard-control-section" class="admin-section active">
+                    <h2>Dashboard Control</h2>
+                    <div class="control-panel">
+                        <div class="control-group">
+                            <h3>Layout Selection</h3>
+                            <div class="layout-buttons">
+                                <button class="btn-layout" data-layout="1">Layout 1 (6x Equal)</button>
+                                <button class="btn-layout" data-layout="2">Layout 2 (2x2 Left)</button>
+                                <button class="btn-layout" data-layout="3">Layout 3 (2x2 Right)</button>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <h3>Quick Actions</h3>
+                            <button class="btn-action" id="btn-incident-mode">Activate Incident Mode</button>
+                            <button class="btn-action" id="btn-refresh-all">Refresh All Panels</button>
+                            <button class="btn-action" id="btn-reset-layout">Reset to Default</button>
+                        </div>
+
+                        <div class="control-group">
+                            <h3>Theme Selection</h3>
+                            <select id="theme-selector" class="theme-select">
+                                <option value="tactical-dark">Tactical Dark</option>
+                                <option value="cyber-blue">Cyber Blue</option>
+                                <option value="red-alert">Red Alert</option>
+                                <option value="night-ops">Night Ops</option>
+                                <option value="command-center">Command Center</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <h3>Dashboard Preview</h3>
+                            <div class="dashboard-preview">
+                                <div class="preview-grid">
+                                    <div class="preview-panel">1</div>
+                                    <div class="preview-panel">2</div>
+                                    <div class="preview-panel">3</div>
+                                    <div class="preview-panel">4</div>
+                                    <div class="preview-panel">5</div>
+                                    <div class="preview-panel">6</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Other sections will be loaded dynamically -->
+                <section id="profiles-section" class="admin-section hidden">
+                    <h2>Profile Management</h2>
+                    <p>Profile management interface coming soon...</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

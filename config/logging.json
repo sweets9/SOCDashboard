@@ -1,0 +1,37 @@
+{
+  "level": "info",
+  "destinations": {
+    "file": {
+      "enabled": true,
+      "path": "./logs/argusisr.log",
+      "maxSize": "20m",
+      "maxFiles": 10,
+      "format": "json"
+    },
+    "syslog": {
+      "enabled": false,
+      "protocol": "tls",
+      "host": "",
+      "port": 6514,
+      "format": "rfc5424",
+      "facility": "local0",
+      "appName": "argusisr",
+      "tlsOptions": {
+        "rejectUnauthorized": true,
+        "ca": "",
+        "cert": "",
+        "key": ""
+      }
+    },
+    "splunk": {
+      "enabled": false,
+      "url": "",
+      "token": "",
+      "index": "main",
+      "source": "argusisr",
+      "sourcetype": "argusisr:json",
+      "batchSize": 10,
+      "batchInterval": 5000
+    }
+  }
+}

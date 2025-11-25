@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Status</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            background: #0a0a0a;
+            color: #E0E0E0;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #4A5D23;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .services {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .service {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .service-name {
+            font-size: 1.2rem;
+            color: #E0E0E0;
+        }
+        .service-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .status-led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px;
+        }
+        .status-led.green {
+            background: #00FF00;
+            box-shadow: 0 0 10px #00FF00;
+        }
+        .status-led.amber {
+            background: #FFB000;
+            box-shadow: 0 0 10px #FFB000;
+        }
+        .status-led.red {
+            background: #FF3333;
+            box-shadow: 0 0 10px #FF3333;
+        }
+        .status-text {
+            color: #808080;
+        }
+    </style>
+</head>
+<body>
+    <h1>┌ SERVICE STATUS ┐</h1>
+    <div class="services">
+        <div class="service">
+            <span class="service-name">CrowdStrike</span>
+            <div class="service-status">
+                <span class="status-led green"></span>
+                <span class="status-text">OPERATIONAL</span>
+            </div>
+        </div>
+        <div class="service">
+            <span class="service-name">Splunk Universal Forwarders</span>
+            <div class="service-status">
+                <span class="status-led green"></span>
+                <span class="status-text">OPERATIONAL</span>
+            </div>
+        </div>
+        <div class="service">
+            <span class="service-name">Airlock</span>
+            <div class="service-status">
+                <span class="status-led green"></span>
+                <span class="status-text">OPERATIONAL</span>
+            </div>
+        </div>
+        <div class="service">
+            <span class="service-name">Microsoft Sentinel</span>
+            <div class="service-status">
+                <span class="status-led green"></span>
+                <span class="status-text">OPERATIONAL</span>
+            </div>
+        </div>
+        <div class="service">
+            <span class="service-name">Azure Resources</span>
+            <div class="service-status">
+                <span class="status-led amber"></span>
+                <span class="status-text">DEGRADED</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

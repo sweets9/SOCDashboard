@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Certificates and keys (SECURITY SENSITIVE)
+certs/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Logs
+logs/
+*.log
+
+# Backups
+backups/
+
+# Config with secrets
+config/secrets.json
+config/.secrets/
+
+# Session store
+sessions/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+.directory
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-*
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# SBOM (generated)
+SBOM.json
+
+# Build artifacts
+dist/
+build/

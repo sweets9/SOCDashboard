@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArgusISR - SOC Wall Dashboard</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div id="dashboard-container">
+        <header id="dashboard-header">
+            <div class="header-left">
+                <h1>┌─┐┬─┐┌─┐┬ ┬┌─┐  ╦╔═╗╦═╗</h1>
+                <span class="version">v<span id="version">0.1.0</span></span>
+            </div>
+            <div class="header-right">
+                <span id="current-profile">Normal Operations</span>
+                <span id="current-time"></span>
+            </div>
+        </header>
+
+        <div id="test-mode-banner" class="test-mode-banner hidden">
+            ⚠️ TEST MODE - SECURITY DISABLED ⚠️
+        </div>
+
+        <div id="announcement-ticker" class="announcement-ticker hidden">
+            <div class="ticker-content"></div>
+        </div>
+
+        <main id="dashboard-grid" class="grid-layout-1">
+            <div class="panel" id="panel-1" data-panel-id="1">
+                <div class="panel-corner-tl">┌</div>
+                <div class="panel-corner-tr">┐</div>
+                <div class="panel-corner-bl">└</div>
+                <div class="panel-corner-br">┘</div>
+                <div class="panel-health" title="Panel Health"></div>
+                <iframe src="/panels/threat-map" frameborder="0"></iframe>
+            </div>
+
+            <div class="panel" id="panel-2" data-panel-id="2">
+                <div class="panel-corner-tl">┌</div>
+                <div class="panel-corner-tr">┐</div>
+                <div class="panel-corner-bl">└</div>
+                <div class="panel-corner-br">┘</div>
+                <div class="panel-health" title="Panel Health"></div>
+                <iframe src="/panels/world-clocks" frameborder="0"></iframe>
+            </div>
+
+            <div class="panel" id="panel-3" data-panel-id="3">
+                <div class="panel-corner-tl">┌</div>
+                <div class="panel-corner-tr">┐</div>
+                <div class="panel-corner-bl">└</div>
+                <div class="panel-corner-br">┘</div>
+                <div class="panel-health" title="Panel Health"></div>
+                <iframe src="/panels/service-status" frameborder="0"></iframe>
+            </div>
+
+            <div class="panel" id="panel-4" data-panel-id="4">
+                <div class="panel-corner-tl">┌</div>
+                <div class="panel-corner-tr">┐</div>
+                <div class="panel-corner-bl">└</div>
+                <div class="panel-corner-br">┘</div>
+                <div class="panel-health" title="Panel Health"></div>
+                <iframe src="/panels/news-feed" frameborder="0"></iframe>
+            </div>
+
+            <div class="panel" id="panel-5" data-panel-id="5">
+                <div class="panel-corner-tl">┌</div>
+                <div class="panel-corner-tr">┐</div>
+                <div class="panel-corner-bl">└</div>
+                <div class="panel-corner-br">┘</div>
+                <div class="panel-health" title="Panel Health"></div>
+                <iframe src="/panels/splunk-graphs" frameborder="0"></iframe>
+            </div>
+
+            <div class="panel" id="panel-6" data-panel-id="6">
+                <div class="panel-corner-tl">┌</div>
+                <div class="panel-corner-tr">┐</div>
+                <div class="panel-corner-bl">└</div>
+                <div class="panel-corner-br">┘</div>
+                <div class="panel-health" title="Panel Health"></div>
+                <iframe src="/panels/youtube-embed" frameborder="0"></iframe>
+            </div>
+        </main>
+
+        <div id="alert-overlay" class="alert-overlay hidden">
+            <div class="alert-content">
+                <div class="alert-header">
+                    <span class="alert-title">ALERT</span>
+                    <span class="alert-severity"></span>
+                </div>
+                <div class="alert-message"></div>
+                <div class="alert-actions">
+                    <button id="alert-acknowledge-btn" class="btn-alert-ack">ACKNOWLEDGE</button>
+                    <button id="alert-dismiss-btn" class="btn-alert-dismiss">DISMISS</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screensaver" class="screensaver hidden">
+            <div class="screensaver-content"></div>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Feed</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 2rem;
+            background: #0a0a0a;
+            color: #E0E0E0;
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            overflow: hidden;
+        }
+        h1 {
+            font-size: 2rem;
+            color: #4A5D23;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .news-container {
+            height: calc(100vh - 6rem);
+            overflow-y: auto;
+        }
+        .news-item {
+            background: #1a1a1a;
+            border-left: 3px solid #4A5D23;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .news-item.critical {
+            border-left-color: #FF3333;
+            background: #2a1414;
+        }
+        .news-title {
+            font-size: 1.1rem;
+            color: #FFB000;
+            margin-bottom: 0.5rem;
+        }
+        .news-source {
+            font-size: 0.8rem;
+            color: #808080;
+            margin-bottom: 0.5rem;
+        }
+        .news-summary {
+            font-size: 0.9rem;
+            color: #E0E0E0;
+            line-height: 1.4;
+        }
+        .critical-badge {
+            display: inline-block;
+            background: #FF3333;
+            color: #fff;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.7rem;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>┌ SECURITY NEWS FEED ┐</h1>
+    <div class="news-container">
+        <div class="news-item critical">
+            <div class="news-title">
+                Critical Vulnerability in Apache Log4j
+                <span class="critical-badge">CRITICAL CVSS 10.0</span>
+            </div>
+            <div class="news-source">ACSC - 2 hours ago</div>
+            <div class="news-summary">
+                Unauthenticated RCE vulnerability discovered in Apache Log4j library. Immediate patching required for all affected systems.
+            </div>
+        </div>
+        <div class="news-item">
+            <div class="news-title">New Ransomware Campaign Targets Healthcare Sector</div>
+            <div class="news-source">Bleeping Computer - 4 hours ago</div>
+            <div class="news-summary">
+                Security researchers have identified a new ransomware variant specifically targeting healthcare organizations across multiple regions.
+            </div>
+        </div>
+        <div class="news-item">
+            <div class="news-title">Microsoft Releases December Security Updates</div>
+            <div class="news-source">Hacker News - 6 hours ago</div>
+            <div class="news-summary">
+                Microsoft has released its monthly security updates addressing 67 vulnerabilities, including 7 zero-day exploits.
+            </div>
+        </div>
+        <div class="news-item">
+            <div class="news-title">Australian Cyber Security Centre Issues New Advisory</div>
+            <div class="news-source">ACSC - 8 hours ago</div>
+            <div class="news-summary">
+                ACSC has published guidance on securing cloud infrastructure against recent attack patterns observed in the region.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "enabled": false,
+  "keyPath": "./certs/server.key",
+  "certPath": "./certs/server.crt",
+  "caPath": "./certs/ca.crt",
+  "minVersion": "TLSv1.2"
+}

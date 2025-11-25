@@ -1,0 +1,243 @@
+/* ArgusISR Admin Console - Tactical Dark Theme */
+:root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --color-primary: #4A5D23;
+    --color-secondary: #FFB000;
+    --color-alert: #FF3333;
+    --color-success: #00FF00;
+    --color-text: #E0E0E0;
+    --color-text-muted: #808080;
+    --color-border: #2a2a2a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', 'Arial', sans-serif;
+    background: var(--bg-primary);
+    color: var(--color-text);
+    overflow: hidden;
+}
+
+#admin-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+#admin-header {
+    background: var(--bg-secondary);
+    border-bottom: 2px solid var(--color-primary);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.header-left h1 {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.3rem;
+    color: var(--color-primary);
+    letter-spacing: 2px;
+}
+
+.version {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-left: 1rem;
+}
+
+.header-right {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+#admin-user {
+    color: var(--color-secondary);
+    font-weight: bold;
+}
+
+.btn-logout {
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid var(--color-alert);
+    color: var(--color-alert);
+    cursor: pointer;
+    font-family: 'Share Tech Mono', monospace;
+    transition: all 0.3s;
+}
+
+.btn-logout:hover {
+    background: var(--color-alert);
+    color: #fff;
+}
+
+/* Test Mode Banner */
+.test-mode-banner {
+    background: var(--color-alert);
+    color: #fff;
+    text-align: center;
+    padding: 0.5rem;
+    font-weight: bold;
+    font-size: 1.2rem;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.5; }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Admin Layout */
+.admin-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+#admin-sidebar {
+    width: 250px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--color-border);
+    overflow-y: auto;
+}
+
+#admin-sidebar nav ul {
+    list-style: none;
+}
+
+#admin-sidebar nav ul li {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nav-link {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--color-text);
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.nav-link:hover {
+    background: var(--bg-primary);
+    color: var(--color-primary);
+    border-left: 3px solid var(--color-primary);
+}
+
+.nav-link.active {
+    background: var(--bg-primary);
+    color: var(--color-secondary);
+    border-left: 3px solid var(--color-secondary);
+}
+
+/* Main Content */
+#admin-content {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.admin-section {
+    display: none;
+}
+
+.admin-section.active {
+    display: block;
+}
+
+.admin-section h2 {
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--color-primary);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.5rem;
+}
+
+/* Control Panel */
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.control-group {
+    background: var(--bg-secondary);
+    border: 1px solid var(--color-border);
+    padding: 1.5rem;
+}
+
+.control-group h3 {
+    color: var(--color-secondary);
+    margin-bottom: 1rem;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.layout-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-layout, .btn-action {
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    cursor: pointer;
+    font-family: 'Share Tech Mono', monospace;
+    font-weight: bold;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.btn-layout:hover, .btn-action:hover {
+    background: var(--color-primary);
+    color: #000;
+}
+
+.theme-select {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+}
+
+/* Dashboard Preview */
+.dashboard-preview {
+    margin-top: 1rem;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 100px);
+    gap: 0.5rem;
+}
+
+.preview-panel {
+    background: var(--bg-primary);
+    border: 1px solid var(--color-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: var(--color-primary);
+    font-family: 'Share Tech Mono', monospace;
+}

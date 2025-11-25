@@ -1,0 +1,77 @@
+{
+  "defaultProfile": "normal",
+  "profiles": {
+    "normal": {
+      "name": "Normal Operations",
+      "layout": 1,
+      "panels": [
+        {"id": 1, "visible": true},
+        {"id": 2, "visible": true},
+        {"id": 3, "visible": true},
+        {"id": 4, "visible": true},
+        {"id": 5, "visible": true},
+        {"id": 6, "visible": true}
+      ],
+      "theme": "tactical-dark",
+      "screensaver": {
+        "enabled": true,
+        "idleTime": 900000,
+        "style": "moving-logo"
+      }
+    },
+    "incident": {
+      "name": "Incident Mode",
+      "layout": 2,
+      "panels": [
+        {"id": 1, "visible": true},
+        {"id": 2, "visible": true},
+        {"id": 3, "visible": true},
+        {"id": 4, "visible": true},
+        {"id": 5, "visible": true},
+        {"id": 6, "visible": true}
+      ],
+      "theme": "red-alert",
+      "screensaver": {
+        "enabled": false
+      },
+      "announcement": {
+        "text": "INCIDENT MODE ACTIVE",
+        "style": "critical"
+      }
+    },
+    "briefing": {
+      "name": "Briefing Mode",
+      "layout": 3,
+      "panels": [
+        {"id": 1, "visible": true},
+        {"id": 2, "visible": true},
+        {"id": 3, "visible": true},
+        {"id": 4, "visible": true},
+        {"id": 5, "visible": false},
+        {"id": 6, "visible": true}
+      ],
+      "theme": "command-center",
+      "screensaver": {
+        "enabled": false
+      }
+    },
+    "visitor": {
+      "name": "Visitor in SOC",
+      "layout": 1,
+      "panels": [
+        {"id": 1, "visible": true},
+        {"id": 2, "visible": true},
+        {"id": 3, "visible": false},
+        {"id": 4, "visible": true},
+        {"id": 5, "visible": false},
+        {"id": 6, "visible": true}
+      ],
+      "theme": "cyber-blue",
+      "screensaver": {
+        "enabled": true,
+        "idleTime": 300000,
+        "style": "moving-logo"
+      }
+    }
+  }
+}
