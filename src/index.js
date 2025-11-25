@@ -9,6 +9,7 @@ const helmet = require('helmet');
 const compression = require('compression');
 const configLoader = require('./utils/configLoader');
 const logger = require('./services/loggingService');
+const websocketService = require('./services/websocketService');
 
 // ASCII Art Banner
 const displayBanner = (version, port, isHttps, testMode) => {
@@ -256,6 +257,7 @@ class ArgusISRServer {
           this.server.listen(this.port, () => {
             displayBanner(this.version, this.port, true, this.testMode);
             logger.info(`HTTPS Server listening on port ${this.port}`);
+            websocketService.initialize(this.server);
             resolve();
           });
         } catch (error) {
@@ -271,6 +273,7 @@ class ArgusISRServer {
           if (!this.testMode) {
             logger.warn('Running without HTTPS - not recommended for production');
           }
+          websocketService.initialize(this.server);
           resolve();
         });
       }

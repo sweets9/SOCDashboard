@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  argusisr:
+    build:
+      context: .
+      dockerfile: Containerfile
+    image: argusisr:latest
+    container_name: argusisr
+    restart: unless-stopped
+    ports:
+      - "3443:3443"
+    volumes:
+      - ./config:/app/config:ro,Z
+      - ./certs:/app/certs:ro,Z
+      - ./logs:/app/logs:Z
+      - ./backups:/app/backups:Z
+    environment:
+      - NODE_ENV=production
+      - ARGUS_PORT=3443
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3443/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    security_opt:
+      - no-new-privileges:true
+    userns_mode: keep-id
+    networks:
+      - argusisr-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  argusisr-network:
+    driver: bridge

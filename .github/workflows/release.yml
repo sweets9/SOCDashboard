@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-release:
+    name: Build and Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate SBOM
+        run: npm run sbom
+
+      - name: Build Docker image
+        run: docker build -t argusisr:${{ github.ref_name }} .
+
+      - name: Save Docker image
+        run: docker save argusisr:${{ github.ref_name }} | gzip > argusisr-${{ github.ref_name }}.tar.gz
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            SBOM.json
+            CHANGELOG.md
+            argusisr-${{ github.ref_name }}.tar.gz
+          body: |
+            ## ArgusISR Release ${{ github.ref_name }}
+
+            ### Installation
+
+            **Using Docker:**
+            ```bash
+            docker load < argusisr-${{ github.ref_name }}.tar.gz
+            docker-compose up -d
+            ```
+
+            **Using Podman:**
+            ```bash
+            podman load < argusisr-${{ github.ref_name }}.tar.gz
+            podman-compose up -d
+            ```
+
+            ### What's Changed
+            See CHANGELOG.md for full details.
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

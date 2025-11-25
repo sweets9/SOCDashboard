@@ -1,0 +1,31 @@
+[Unit]
+Description=ArgusISR SOC Wall Dashboard Container (Podman Quadlet)
+Documentation=https://github.com/sweets9/SOCDashboard
+After=network-online.target
+
+[Container]
+Image=argusisr:latest
+ContainerName=argusisr
+PublishPort=3443:3443
+Volume=/opt/argusisr/config:/app/config:ro,Z
+Volume=/opt/argusisr/certs:/app/certs:ro,Z
+Volume=/opt/argusisr/logs:/app/logs:Z
+Volume=/opt/argusisr/backups:/app/backups:Z
+Environment=NODE_ENV=production
+Environment=ARGUS_PORT=3443
+HealthCmd=wget --no-verbose --tries=1 --spider http://localhost:3443/health
+HealthInterval=30s
+HealthTimeout=10s
+HealthRetries=3
+SecurityLabelDisable=false
+NoNewPrivileges=true
+UserNS=keep-id
+Network=argusisr-network.network
+
+[Service]
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=90
+
+[Install]
+WantedBy=multi-user.target default.target
